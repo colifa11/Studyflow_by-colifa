@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyFlow - Study better, stress less</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="dot"></div>
+                <span>StudyFlow</span>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>StudyFlow</span>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" class="nav-link">Beranda</a></li>
+                    <li><a href="#features" class="nav-link">Fitur</a></li>
+                    <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                    <li><a href="#courses" class="nav-link">Mata Kuliah</a></li>
+                    <li><a href="#tasks" class="nav-link">Tugas</a></li>
+                    <li><a href="#about" class="nav-link">Tentang</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <button class="btn btn-outline" id="loginBtn">Masuk</button>
+                <button class="btn btn-primary" id="registerBtn">Daftar Gratis</button>
+            </div>
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Masuk ke StudyFlow</h2>
+                <button class="close-modal" id="closeLoginModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Nama Lengkap</label>
+                        <input type="text" id="username" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nim">NIM</label>
+                        <input type="text" id="nim" placeholder="Masukkan NIM" required>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-full">Masuk</button>
+                    </div>
+                </form>
+                <div class="demo-login">
+                    <p>Atau gunakan akun demo:</p>
+                    <button class="btn btn-outline btn-full" id="demoLoginBtn">
+                        <i class="fas fa-user"></i> Nur Afni Chollifah (2331740004)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Course Modal -->
+    <div class="modal" id="addCourseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tambah Mata Kuliah</h2>
+                <button class="close-modal" id="closeCourseModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addCourseForm">
+                    <div class="form-group">
+                        <label for="courseName">Nama Mata Kuliah</label>
+                        <input type="text" id="courseName" placeholder="Contoh: Pemrograman Web" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseCode">Kode Mata Kuliah</label>
+                        <input type="text" id="courseCode" placeholder="Contoh: TI501" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseCredit">SKS</label>
+                        <input type="number" id="courseCredit" placeholder="Contoh: 3" min="1" max="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseLecturer">Dosen Pengampu</label>
+                        <input type="text" id="courseLecturer" placeholder="Nama dosen" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseSchedule">Jadwal Kuliah</label>
+                        <input type="text" id="courseSchedule" placeholder="Contoh: Senin 08.00-10.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseColor">Warna Mata Kuliah</label>
+                        <div class="color-picker">
+                            <input type="color" id="courseColor" value="#ff6b9d">
+                            <span class="color-preview" id="colorPreview"></span>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelCourseBtn">Batal</button>
+                        <button type="submit" class="btn btn-primary">Tambah Mata Kuliah</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal" id="addTaskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tambah Tugas</h2>
+                <button class="close-modal" id="closeTaskModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addTaskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Judul Tugas</label>
+                        <input type="text" id="taskTitle" placeholder="Contoh: Membuat Proposal TA" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskCourse">Mata Kuliah</label>
+                        <select id="taskCourse" required>
+                            <option value="">Pilih Mata Kuliah</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDeadline">Deadline</label>
+                        <input type="datetime-local" id="taskDeadline" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskPriority">Prioritas</label>
+                        <select id="taskPriority" required>
+                            <option value="low">Rendah</option>
+                            <option value="medium" selected>Sedang</option>
+                            <option value="high">Tinggi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDescription">Deskripsi Tugas</label>
+                        <textarea id="taskDescription" placeholder="Deskripsi detail tugas..." rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelTaskBtn">Batal</button>
+                        <button type="submit" class="btn btn-primary">Tambah Tugas</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="hero-badge"><span>✨ Platform Terbaik untuk Mahasiswa</span></div>
+                <h1>Kelola Tugas Kuliah dengan <span class="gradient-text">Mudah</span> dan <span class="gradient-text">Efisien</span></h1>
+                <p>StudyFlow membantu mahasiswa mengorganisir jadwal, tugas, dan deadline dengan sistem yang intuitif dan powerful.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" id="getStartedBtn">Mulai Sekarang <i class="fas fa-arrow-right"></i></button>
+                    <button class="btn btn-outline" id="watchDemoBtn">Tonton Demo</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number" data-count="5000">5K+</div>
+                        <div class="stat-label">Mahasiswa Aktif</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-count="98">98%</div>
+                        <div class="stat-label">Kepuasan</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-count="24">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="dashboard-preview">
+                    <div class="dashboard-mockup">
+                        <div class="mockup-header">
+                            <div class="mockup-nav">
+                                <span>Dashboard</span>
+                                <div class="mockup-actions">
+                                    <div class="mockup-btn"></div>
+                                    <div class="mockup-btn"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-card">
+                                <div class="mockup-card-header">
+                                    <div class="mockup-icon"></div>
+                                    <div class="mockup-text"></div>
+                                </div>
+                                <div class="mockup-progress"></div>
+                            </div>
+                            <div class="mockup-card">
+                                <div class="mockup-card-header">
+                                    <div class="mockup-icon"></div>
+                                    <div class="mockup-text"></div>
+                                </div>
+                                <div class="mockup-progress"></div>
+                            </div>
+                            <div class="mockup-calendar">
+                                <div class="mockup-cal-header"></div>
+                                <div class="mockup-cal-days">
+                                    <div class="mockup-day"></div>
+                                    <div class="mockup-day"></div>
+                                    <div class="mockup-day active"></div>
+                                    <div class="mockup-day"></div>
+                                    <div class="mockup-day"></div>
+                                    <div class="mockup-day"></div>
+                                    <div class="mockup-day"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Fitur Unggulan</h2>
+                <p>StudyFlow dilengkapi dengan berbagai fitur yang dirancang khusus untuk memudahkan kehidupan akademik mahasiswa.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card card-anim">
+                    <div class="feature-icon">📅</div>
+                    <h3>Manajemen Jadwal</h3>
+                    <p>Atur jadwal kuliah, ujian, dan kegiatan lainnya dengan kalender interaktif yang mudah digunakan.</p>
+                    <a href="#" class="feature-link">Pelajari lebih lanjut <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="feature-card card-anim">
+                    <div class="feature-icon">✅</div>
+                    <h3>Pelacakan Tugas</h3>
+                    <p>Pantau progres tugas dan proyek dengan sistem reminder yang membantu mengingat deadline.</p>
+                    <a href="#" class="feature-link">Pelajari lebih lanjut <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="feature-card card-anim">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Notifikasi Cerdas</h3>
+                    <p>Dapatkan pemberitahuan tepat waktu untuk tugas yang mendekati deadline.</p>
+                    <a href="#" class="feature-link">Pelajari lebih lanjut <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="feature-card card-anim">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analitik Produktivitas</h3>
+                    <p>Lihat statistik dan analisis produktivitas belajar Anda dengan grafik yang informatif.</p>
+                    <a href="#" class="feature-link">Pelajari lebih lanjut <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD PREVIEW -->
+    <section class="dashboard-preview-section" id="dashboard">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dashboard Interaktif</h2>
+                <p>Kelola semua aktivitas akademik Anda dalam satu tempat dengan antarmuka yang intuitif.</p>
+            </div>
+            <div class="dashboard-features">
+                <div class="dashboard-feature card-anim">
+                    <div class="feature-visual">
+                        <div class="visual-notification">
+                            <div class="notification-bell">
+                                <i class="fas fa-bell"></i>
+                                <span class="notification-badge">3</span>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon"><i class="fas fa-exclamation-circle"></i></div>
+                                <div class="notification-content">
+                                    <strong>Tugas Mendekati Deadline</strong>
+                                    <span>Proposal TA - 2 hari lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-info">
+                        <h3>Notifikasi Cerdas</h3>
+                        <p>Dapatkan pemberitahuan real-time untuk deadline tugas, jadwal ujian, dan pengingat penting lainnya.</p>
+                    </div>
+                </div>
+                <div class="dashboard-feature card-anim">
+                    <div class="feature-visual">
+                        <div class="visual-analytics">
+                            <div class="analytics-chart">
+                                <div class="chart-bar" style="height: 70%"></div>
+                                <div class="chart-bar" style="height: 90%"></div>
+                                <div class="chart-bar" style="height: 60%"></div>
+                                <div class="chart-bar" style="height: 80%"></div>
+                            </div>
+                            <div class="analytics-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">85%</span>
+                                    <span class="stat-label">Produktivitas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-info">
+                        <h3>Analitik Mendalam</h3>
+                        <p>Pantau perkembangan akademik Anda dengan grafik dan statistik yang mudah dipahami.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mata Kuliah Saya</h2>
+                <p>Kelola semua mata kuliah dan tugas dalam satu platform yang terintegrasi.</p>
+            </div>
+            <div class="section-header">
+                <button class="btn btn-primary" id="addCourseBtn">
+                    <i class="fas fa-plus"></i> Tambah Mata Kuliah
+                </button>
+            </div>
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Courses will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="tasks" id="tasks">
+        <div class="container">
+            <div class="section-title">
+                <h2>Daftar Tugas</h2>
+                <p>Kelola dan pantau semua tugas kuliah Anda dengan mudah.</p>
+            </div>
+            <div class="section-header">
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="pending">Belum Selesai</button>
+                    <button class="filter-btn" data-filter="completed">Selesai</button>
+                </div>
+                <button class="btn btn-primary" id="addTaskBtn">
+                    <i class="fas fa-plus"></i> Tambah Tugas
+                </button>
+            </div>
+            <div class="tasks-grid" id="tasksGrid">
+                <!-- Tasks will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="schedule" id="schedule">
+        <div class="container">
+            <div class="section-title">
+                <h2>Jadwal Mingguan</h2>
+                <p>Lihat jadwal kuliah dan kegiatan Anda dalam satu tampilan yang jelas.</p>
+            </div>
+            <div class="schedule-calendar">
+                <div class="calendar-header">
+                    <div class="calendar-nav">
+                        <button class="nav-btn" id="prevWeek"><i class="fas fa-chevron-left"></i></button>
+                        <h3 id="currentWeek">Minggu Ini</h3>
+                        <button class="nav-btn" id="nextWeek"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be dynamically generated -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Apa Kata Pengguna</h2>
+                <p>Testimoni dari mahasiswa yang telah menggunakan StudyFlow</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card card-anim">
+                    <div class="testimonial-content">
+                        <p>"StudyFlow sangat membantu saya mengatur jadwal kuliah dan tugas. Tidak pernah lagi lupa deadline!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Rina Sari</h4>
+                            <span>Mahasiswa Teknik Informatika</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card card-anim">
+                    <div class="testimonial-content">
+                        <p>"Fitur notifikasi dan analitiknya sangat berguna untuk memantau produktivitas belajar saya."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Andi Pratama</h4>
+                            <span>Mahasiswa Sistem Informasi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Siap Mengorganisir Studi Anda?</h2>
+                <p>Bergabung dengan ribuan mahasiswa yang telah merasakan manfaat StudyFlow</p>
+                <button class="btn btn-primary btn-large" id="ctaRegisterBtn">Daftar Sekarang <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="about">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">StudyFlow</div>
+                <p>Sistem manajemen tugas kuliah yang dirancang khusus untuk membantu mahasiswa Indonesia.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#features">Fitur</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#courses">Mata Kuliah</a></li>
+                    <li><a href="#tasks">Tugas</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Dukungan</h4>
+                <ul>
+                    <li><a href="#">Bantuan</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Kontak</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                    <li><a href="#">Syarat & Ketentuan</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div> Dibuat oleh Nur Afni Chollifah (2331740004) © 2025 StudyFlow </div>
+                <button id="back-to-top" class="back-to-top" title="Kembali ke atas"><i class="fas fa-arrow-up"></i></button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
